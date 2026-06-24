@@ -218,8 +218,8 @@ This project was created as a university project. All rights reserved.
 
 <div align="center">
 
-**Built with ❤️ for Iranian Skill Academy**
+**Built for Iranian Skill Academy**
 
-*Designed by Taher Nassrollahi & Tara Afshin Moghadam*
+*Designed by Taher Nassrollahi*
 
 </div>
