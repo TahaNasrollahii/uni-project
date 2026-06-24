@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0B1F3A;--navy2:#162d50;--gold:#D4A017;--gold2:#F0C040;
+    --light:#F7F5F0;--white:#fff;--gray:#6B7280;--light-gray:#E8E6E0;
+  }
+  body{font-family:'Vazirmatn',sans-serif;background:var(--light);color:var(--navy);direction:rtl}
+
+  /* NAV */
+  nav{background:var(--navy);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3)}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-icon{width:42px;height:42px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:var(--navy)}
+  .logo-text{color:white;font-size:15px;font-weight:700;line-height:1.3}
+  .logo-text span{color:var(--gold);font-size:11px;font-weight:400;display:block}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;transition:color .2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-btn{background:var(--gold);color:var(--navy);padding:10px 22px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:700}
+
+  /* HERO */
+  .page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1a3a6b 100%);padding:80px 5% 70px;text-align:center;position:relative;overflow:hidden}
+  .page-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23D4A017' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:24px}
+  .breadcrumb a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px}
+  .breadcrumb span{color:var(--gold);font-size:13px}
+  .breadcrumb i{color:rgba(255,255,255,0.3)}
+  .page-hero h1{color:white;font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:16px}
+  .page-hero h1 em{color:var(--gold);font-style:normal}
+  .page-hero p{color:rgba(255,255,255,0.65);font-size:16px;line-height:1.9;max-width:580px;margin:0 auto 36px;font-weight:300}
+  .hero-stats{display:flex;justify-content:center;gap:48px}
+  .hstat .n{color:var(--gold);font-size:1.8rem;font-weight:900}
+  .hstat .l{color:rgba(255,255,255,0.55);font-size:12px;margin-top:2px}
+
+  /* FILTER BAR */
+  .filter-bar{background:white;border-bottom:1px solid var(--light-gray);padding:18px 5%;position:sticky;top:72px;z-index:90;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
+  .filter-inner{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .search-box{flex:1;min-width:200px;position:relative}
+  .search-box input{width:100%;padding:10px 42px 10px 16px;border:1.5px solid var(--light-gray);border-radius:8px;font-family:'Vazirmatn',sans-serif;font-size:13px;color:var(--navy);background:var(--light);outline:none;transition:border .2s;direction:rtl}
+  .search-box input:focus{border-color:var(--gold);background:white}
+  .search-box .si{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--gray)}
+  .filter-cats{display:flex;gap:8px;flex-wrap:wrap}
+  .fcat{padding:8px 16px;border-radius:20px;border:1.5px solid var(--light-gray);font-size:12px;font-weight:500;color:var(--gray);cursor:pointer;transition:all .2s;background:var(--light);font-family:'Vazirmatn',sans-serif;white-space:nowrap}
+  .fcat:hover{border-color:var(--navy);color:var(--navy)}
+  .fcat.active{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+  .res-count{font-size:12px;color:var(--gray);white-space:nowrap;margin-right:auto}
+  .res-count strong{color:var(--navy)}
+
+  /* FEATURED INSTRUCTOR */
+  .featured-wrap{padding:56px 5% 0}
+  .section-tag{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2px;display:block;margin-bottom:10px}
+  .section-title{font-size:clamp(1.4rem,2.5vw,2rem);font-weight:900;color:var(--navy);margin-bottom:6px}
+  .section-sub{color:var(--gray);font-size:14px;line-height:1.8;margin-bottom:36px}
+
+  .featured-card{background:white;border-radius:20px;border:1px solid var(--light-gray);overflow:hidden;display:grid;grid-template-columns:320px 1fr;box-shadow:0 8px 40px rgba(11,31,58,0.08);margin-bottom:56px}
+  .fc-left{background:linear-gradient(160deg,var(--navy) 0%,#1a3a6b 100%);padding:48px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+  .fc-left::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(212,160,23,0.08)}
+  .fc-avatar{width:130px;height:130px;border-radius:50%;border:4px solid var(--gold);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:var(--navy);background:linear-gradient(135deg,var(--gold),var(--gold2));position:relative;z-index:1;box-shadow:0 8px 32px rgba(212,160,23,0.4)}
+  .fc-left h3{color:white;font-size:1.2rem;font-weight:800;margin-bottom:6px;position:relative;z-index:1}
+  .fc-left .role{color:var(--gold);font-size:13px;font-weight:500;margin-bottom:16px;position:relative;z-index:1}
+  .fc-exp-badge{background:rgba(212,160,23,0.15);border:1px solid rgba(212,160,23,0.3);color:var(--gold);font-size:11px;padding:5px 14px;border-radius:20px;position:relative;z-index:1}
+  .fc-right{padding:40px 44px}
+  .fc-right .quote{font-size:1.05rem;color:var(--navy);font-weight:500;line-height:1.8;border-right:4px solid var(--gold);padding-right:20px;margin-bottom:28px;font-style:italic}
+  .fc-bio{color:var(--gray);font-size:14px;line-height:1.85;margin-bottom:28px}
+  .fc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .ftag{background:var(--light);border:1px solid var(--light-gray);color:var(--navy);font-size:12px;padding:5px 14px;border-radius:20px;font-weight:500}
+  .fc-stats{display:flex;gap:32px}
+  .fc-stat .n{font-size:1.5rem;font-weight:900;color:var(--navy)}
+  .fc-stat .l{font-size:11px;color:var(--gray);margin-top:2px}
+
+  /* GRID SECTION */
+  .grid-wrap{padding:0 5% 80px}
+  .grid-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+  .grid-header h2{font-size:1.1rem;font-weight:800;color:var(--navy)}
+  .view-toggle{display:flex;gap:6px}
+  .vbtn{width:34px;height:34px;border:1.5px solid var(--light-gray);border-radius:6px;background:var(--light);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+  .vbtn.active{background:var(--navy);border-color:var(--navy);color:white}
+
+  .teachers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+  .teachers-grid.list-view{grid-template-columns:1fr}
+
+  /* TEACHER CARD — GRID */
+  .teacher-card{background:white;border-radius:14px;border:1px solid var(--light-gray);overflow:hidden;transition:all .3s;cursor:pointer}
+  .teacher-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(11,31,58,0.12)}
+  .tc-top{background:linear-gradient(135deg,var(--navy),var(--navy2));padding:32px 22px 24px;text-align:center;position:relative}
+  .tc-field-tag{position:absolute;top:14px;right:14px;font-size:10px;font-weight:700;padding:4px 10px;border-radius:12px}
+  .tag-it{background:rgba(99,102,241,0.25);color:#a5b4fc}
+  .tag-eng{background:rgba(234,88,12,0.25);color:#fdba74}
+  .tag-design{background:rgba(168,85,247,0.25);color:#d8b4fe}
+  .tag-biz{background:rgba(16,185,129,0.25);color:#6ee7b7}
+  .tag-health{background:rgba(239,68,68,0.25);color:#fca5a5}
+  .tag-agri{background:rgba(34,197,94,0.25);color:#86efac}
+  .tc-avatar{width:88px;height:88px;border-radius:50%;border:3px solid var(--gold);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:var(--navy);background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 4px 20px rgba(212,160,23,0.35)}
+  .tc-top h3{color:white;font-size:15px;font-weight:700;margin-bottom:5px}
+  .tc-top .role{color:var(--gold);font-size:12px;font-weight:500}
+  .tc-stars{margin-top:10px;display:flex;justify-content:center;align-items:center;gap:4px}
+  .tc-stars .stars{color:var(--gold);font-size:13px}
+  .tc-stars .score{color:rgba(255,255,255,0.6);font-size:11px;margin-right:4px}
+  .tc-body{padding:20px 22px}
+  .tc-bio{color:var(--gray);font-size:12px;line-height:1.75;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .tc-tag{background:var(--light);border:1px solid var(--light-gray);color:var(--gray);font-size:10px;padding:3px 10px;border-radius:12px}
+  .tc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--light-gray)}
+  .tc-exp{font-size:11px;color:var(--gray)}
+  .tc-exp strong{color:var(--navy);font-size:13px}
+  .profile-btn{background:var(--navy);color:white;border:none;padding:8px 16px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Vazirmatn',sans-serif;transition:all .2s}
+  .profile-btn:hover{background:var(--gold);color:var(--navy)}
+
+  /* LIST VIEW CARD */
+  .teachers-grid.list-view .teacher-card{display:flex;align-items:center}
+  .teachers-grid.list-view .tc-top{width:200px;flex-shrink:0;padding:24px 20px;border-radius:0}
+  .teachers-grid.list-view .tc-body{flex:1;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .teachers-grid.list-view .tc-bio{flex:1;min-width:200px;margin-bottom:0}
+  .teachers-grid.list-view .tc-tags{margin-bottom:0}
+  .teachers-grid.list-view .tc-footer{border-top:none;padding-top:0;margin-right:auto}
+
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(7,15,30,0.75);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-overlay.open{display:flex}
+  .modal{background:white;border-radius:20px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;position:relative}
+  .modal-close{position:absolute;top:18px;left:18px;width:36px;height:36px;border-radius:50%;background:var(--light);border:1px solid var(--light-gray);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:10;transition:background .2s}
+  .modal-close:hover{background:var(--light-gray)}
+  .modal-top{background:linear-gradient(135deg,var(--navy),#1a3a6b);padding:40px 36px;text-align:center;position:relative;overflow:hidden}
+  .modal-top::before{content:'';position:absolute;top:-50px;left:-50px;width:180px;height:180px;border-radius:50%;background:rgba(212,160,23,0.08)}
+  .modal-avatar{width:110px;height:110px;border-radius:50%;border:4px solid var(--gold);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:var(--navy);background:linear-gradient(135deg,var(--gold),var(--gold2));position:relative;z-index:1}
+  .modal-top h2{color:white;font-size:1.3rem;font-weight:800;margin-bottom:6px;position:relative;z-index:1}
+  .modal-top .role{color:var(--gold);font-size:13px;position:relative;z-index:1}
+  .modal-body{padding:36px}
+  .modal-section{margin-bottom:24px}
+  .modal-section h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .modal-section p{color:var(--gray);font-size:13px;line-height:1.85}
+  .modal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+  .mstat{background:var(--light);border-radius:10px;padding:14px;text-align:center}
+  .mstat .n{font-size:1.4rem;font-weight:900;color:var(--navy)}
+  .mstat .l{font-size:11px;color:var(--gray);margin-top:3px}
+  .modal-tags{display:flex;gap:7px;flex-wrap:wrap}
+  .modal-tag{background:var(--light);border:1px solid var(--light-gray);color:var(--navy);font-size:12px;padding:5px 14px;border-radius:20px}
+  .modal-courses{display:flex;flex-direction:column;gap:8px}
+  .modal-course{background:var(--light);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--navy);display:flex;align-items:center;gap:8px}
+  .modal-course::before{content:'📚';font-size:14px}
+  .modal-footer{padding:0 36px 36px;display:flex;gap:12px}
+  .mbtn-primary{flex:1;background:var(--navy);color:white;border:none;padding:13px;border-radius:9px;font-family:'Vazirmatn',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+  .mbtn-primary:hover{background:var(--gold);color:var(--navy)}
+  .mbtn-outline{flex:1;background:transparent;color:var(--navy);border:1.5px solid var(--light-gray);padding:13px;border-radius:9px;font-family:'Vazirmatn',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+  .mbtn-outline:hover{border-color:var(--navy)}
+
+  /* JOIN BANNER */
+  .join-banner{background:linear-gradient(135deg,var(--navy) 0%,#1a3a6b 100%);border-radius:16px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 5% 56px;position:relative;overflow:hidden}
+  .join-banner::after{content:'🎓';position:absolute;left:40px;top:50%;transform:translateY(-50%);font-size:80px;opacity:0.07}
+  .jb-text h2{color:white;font-size:1.3rem;font-weight:800;margin-bottom:8px}
+  .jb-text p{color:rgba(255,255,255,0.6);font-size:13px;line-height:1.7;max-width:480px}
+  .jb-btn{background:var(--gold);color:var(--navy);padding:13px 28px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;transition:background .2s;flex-shrink:0}
+  .jb-btn:hover{background:var(--gold2)}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--gold) 0%,#C8920C 100%);padding:70px 5%;text-align:center}
+  .cta h2{color:var(--navy);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;margin-bottom:14px}
+  .cta p{color:rgba(11,31,58,0.7);font-size:15px;margin-bottom:32px;line-height:1.8}
+  .btn-dark{background:var(--navy);color:white;padding:15px 38px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;display:inline-block;margin:0 8px}
+  .btn-outline-dark{border:2px solid var(--navy);color:var(--navy);padding:13px 34px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;display:inline-block;margin:0 8px}
+
+  footer{background:#070f1e;padding:50px 5% 30px;color:rgba(255,255,255,0.5)}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .footer-col h5{color:white;font-size:13px;font-weight:600;margin-bottom:16px}
+  .footer-col ul{list-style:none}
+  .footer-col li{margin-bottom:10px}
+  .footer-col a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;transition:color .2s}
+  .footer-col a:hover{color:var(--gold)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;font-size:12px}
+
+  .hidden{display:none!important}
+  @media(max-width:900px){
+    .featured-card{grid-template-columns:1fr}
+    .fc-left{padding:36px 24px}
+    .nav-links{display:none}
+    .hero-stats{gap:24px}
+    .join-banner{flex-direction:column}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .teachers-grid.list-view .teacher-card{flex-direction:column}
+    .teachers-grid.list-view .tc-top{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">م</div>
+    <div class="logo-text">مدرسه عالی مهارتی ایران<span>Iranian Skill Academy</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="school_homepage.html">خانه</a></li>
+    <li><a href="courses_page.html" class="active">رشته‌ها</a></li>
+    <li><a href="teachers_page.html">اساتید</a></li>
+    <li><a href="news_page.html">اخبار</a></li>
+    <li><a href="about_page.html">درباره ما</a></li>
+    <li><a href="contact_page.html">تماس</a></li>
+  </ul>
+  <a href="register_page.html" class="nav-btn">ثبت‌نام</a>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="breadcrumb">
+    <a href="#">خانه</a><i>›</i><span>اساتید</span>
+  </div>
+  <h1>با <em>اساتید برجسته</em> ما آشنا شوید</h1>
+  <p>متخصصانی که نه فقط درس می‌دهند — از تجربه واقعی خود در صنعت می‌گویند و مسیر حرفه‌ای شما را روشن می‌کنند.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="n">۳۸</div><div class="l">استاد متخصص</div></div>
+    <div class="hstat"><div class="n">۱۲+</div><div class="l">حوزه تخصصی</div></div>
+    <div class="hstat"><div class="n">۴.۸</div><div class="l">میانگین امتیاز</div></div>
+    <div class="hstat"><div class="n">۸۰٪</div><div class="l">سابقه صنعتی</div></div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <div class="search-box">
+      <span class="si">🔍</span>
+      <input type="text" id="searchInput" placeholder="جستجوی استاد..." oninput="doSearch()">
+    </div>
+    <div class="filter-cats">
+      <button class="fcat active" onclick="filterCat(this,'all')">همه</button>
+      <button class="fcat" onclick="filterCat(this,'it')">💻 IT</button>
+      <button class="fcat" onclick="filterCat(this,'eng')">⚙️ مهندسی</button>
+      <button class="fcat" onclick="filterCat(this,'design')">🎨 طراحی</button>
+      <button class="fcat" onclick="filterCat(this,'biz')">📊 مدیریت</button>
+      <button class="fcat" onclick="filterCat(this,'health')">🏥 بهداشت</button>
+    </div>
+    <span class="res-count" id="resCount"><strong>۱۳</strong> استاد</span>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<div class="featured-wrap">
+  <span class="section-tag">استاد برگزیده</span>
+  <h2 class="section-title">استاد ماه</h2>
+  <p class="section-sub">انتخاب شده بر اساس رأی دانشجویان و ارزیابی کیفیت آموزشی</p>
+
+  <div class="featured-card">
+    <div class="fc-left">
+      <div class="fc-avatar">رم</div>
+      <h3>دکتر رضا محمدی</h3>
+      <div class="role">مهندسی نرم‌افزار و هوش مصنوعی</div>
+      <span class="fc-exp-badge">⭐ ۱۵ سال سابقه صنعتی</span>
+    </div>
+    <div class="fc-right">
+      <p class="fc-quote">"کدنویسی یاد می‌دهم، اما مهم‌تر از آن، تفکر حل مسئله — چیزی که هیچ کتابی به‌تنهایی نمی‌تواند آن را منتقل کند."</p>
+      <p class="fc-bio">دکترای مهندسی نرم‌افزار از دانشگاه صنعتی شریف. سابقه همکاری با شرکت‌های بزرگ فناوری در ایران و اروپا. مدرس ارشد دوره‌های برنامه‌نویسی وب، هوش مصنوعی و Python در مدرسه ما. بیش از ۶۰۰ دانشجو تاکنون از کلاس‌های ایشان فارغ‌التحصیل شده‌اند.</p>
+      <div class="fc-tags">
+        <span class="ftag">Python</span><span class="ftag">Machine Learning</span><span class="ftag">React</span><span class="ftag">Node.js</span><span class="ftag">TensorFlow</span>
+      </div>
+      <div class="fc-stats">
+        <div class="fc-stat"><div class="n">۶۰۰+</div><div class="l">دانشجو</div></div>
+        <div class="fc-stat"><div class="n">۴.۹</div><div class="l">امتیاز</div></div>
+        <div class="fc-stat"><div class="n">۸</div><div class="l">دوره فعال</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHERS GRID -->
+<div class="grid-wrap">
+  <div class="grid-header">
+    <h2>همه اساتید</h2>
+    <div class="view-toggle">
+      <button class="vbtn active" onclick="setView('grid',this)" title="نمای شبکه">⊞</button>
+      <button class="vbtn" onclick="setView('list',this)" title="نمای لیست">☰</button>
+    </div>
+  </div>
+
+  <div class="teachers-grid" id="teachersGrid">
+
+    <!-- IT -->
+    <div class="teacher-card" data-cat="it" data-name="سارا احمدی" onclick="openModal('سارا احمدی','مهندس ارشد UX/UI و طراح دیجیتال','سا','design','طراحی UX/UI و تجربه کاربری','کارشناس ارشد طراحی صنعتی از دانشگاه تهران. طراح ارشد در ۳ شرکت استارتاپی معروف ایران. مدرس Figma، Adobe XD و اصول تحقیقات کاربری. بیش از ۳۰۰ پروژه تجاری در کارنامه.','Figma,Adobe XD,UX Research,Prototyping','۱۰ سال','۳۲۰','۴.۸','۵','برنامه‌نویسی وب|UX/UI پیشرفته|طراحی سیستم')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-design">🎨 طراحی</span>
+        <div class="tc-avatar">سا</div>
+        <h3>مهندس سارا احمدی</h3>
+        <div class="role">UX/UI و طراحی دیجیتال</div>
+        <div class="tc-stars"><span class="stars">★★★★★</span><span class="score">۴.۸</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">طراح ارشد با ۱۰ سال سابقه در استارتاپ‌های معتبر. مدرس Figma و اصول تجربه کاربری در پروژه‌های واقعی.</p>
+        <div class="tc-tags"><span class="tc-tag">Figma</span><span class="tc-tag">Adobe XD</span><span class="tc-tag">UX Research</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۰</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="it" data-name="کامران رضایی" onclick="openModal('کامران رضایی','دکترای مهندسی برق — اتوماسیون صنعتی','کر','eng','اتوماسیون صنعتی و PLC','دکترای مهندسی برق از دانشگاه علم و صنعت ایران. ۱۸ سال سابقه در شرکت‌های صنعتی بزرگ کشور. مشاور فنی چندین پروژه ملی. مدرس PLC، SCADA و سیستم‌های کنترل صنعتی.','Siemens PLC,SCADA,HMI,اتوماسیون','۱۸ سال','۵۰۰+','۴.۹','۶','اتوماسیون صنعتی|سیستم‌های کنترل|رباتیک')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-eng">⚙️ مهندسی</span>
+        <div class="tc-avatar">کر</div>
+        <h3>دکتر کامران رضایی</h3>
+        <div class="role">اتوماسیون صنعتی و PLC</div>
+        <div class="tc-stars"><span class="stars">★★★★★</span><span class="score">۴.۹</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">۱۸ سال سابقه در صنایع بزرگ کشور. مشاور فنی پروژه‌های ملی. متخصص PLC زیمنس و سیستم‌های SCADA.</p>
+        <div class="tc-tags"><span class="tc-tag">PLC</span><span class="tc-tag">SCADA</span><span class="tc-tag">زیمنس</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۸</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="it" data-name="نگار حسینی" onclick="openModal('نگار حسینی','مهندس کشاورزی دیجیتال و هیدروپونیک','نح','agri','کشاورزی هوشمند','فوق‌لیسانس علوم کشاورزی از دانشگاه تهران. بنیانگذار استارتاپ موفق کشاورزی دیجیتال. پیشگام هیدروپونیک صنعتی در ایران. مدرس گلخانه‌داری هوشمند و سیستم‌های آبیاری قطره‌ای.','هیدروپونیک,IoT,آبیاری قطره‌ای,گلخانه','۱۲ سال','۲۸۰','۴.۷','۳','کشاورزی هوشمند|گلخانه‌داری|کشاورزی دیجیتال')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-agri">🌱 کشاورزی</span>
+        <div class="tc-avatar">نح</div>
+        <h3>مهندس نگار حسینی</h3>
+        <div class="role">کشاورزی هوشمند و گلخانه‌داری</div>
+        <div class="tc-stars"><span class="stars">★★★★☆</span><span class="score">۴.۷</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">بنیانگذار استارتاپ کشاورزی دیجیتال. پیشگام هیدروپونیک صنعتی در ایران با ۱۲ سال تجربه میدانی.</p>
+        <div class="tc-tags"><span class="tc-tag">هیدروپونیک</span><span class="tc-tag">IoT</span><span class="tc-tag">گلخانه</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۲</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="it" data-name="امیر شریفی" onclick="openModal('امیر شریفی','متخصص امنیت سایبری و تست نفوذ','اش','it','امنیت سایبری','کارشناس ارشد امنیت اطلاعات. مشاور امنیتی بانک‌ها و سازمان‌های دولتی. دارنده مدرک CEH و OSCP. مدرس تست نفوذ، رمزنگاری و مقابله با حملات سایبری.','Linux,Python,Networking,CEH,OSCP','۱۳ سال','۳۸۰','۴.۸','۴','امنیت سایبری|تست نفوذ|رمزنگاری')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-it">💻 IT</span>
+        <div class="tc-avatar">اش</div>
+        <h3>مهندس امیر شریفی</h3>
+        <div class="role">امنیت سایبری و تست نفوذ</div>
+        <div class="tc-stars"><span class="stars">★★★★★</span><span class="score">۴.۸</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">مشاور امنیتی بانک‌ها و سازمان‌های دولتی. دارنده مدرک CEH و OSCP. متخصص تست نفوذ و رمزنگاری.</p>
+        <div class="tc-tags"><span class="tc-tag">CEH</span><span class="tc-tag">OSCP</span><span class="tc-tag">Linux</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۳</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="biz" data-name="لیلا موسوی" onclick="openModal('لیلا موسوی','دکترای مدیریت بازاریابی دیجیتال','لم','biz','بازاریابی دیجیتال','دکترای مدیریت بازرگانی از دانشگاه شهید بهشتی. مشاور برندینگ بیش از ۵۰ شرکت ایرانی. مدرس SEO، تبلیغات گوگل و تحلیل داده بازاریابی. نویسنده دو کتاب تخصصی بازاریابی دیجیتال.','SEO,Google Ads,Analytics,Social Media','۱۴ سال','۴۵۰','۴.۸','۵','بازاریابی دیجیتال|برندینگ|تحلیل داده')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-biz">📊 مدیریت</span>
+        <div class="tc-avatar">لم</div>
+        <h3>دکتر لیلا موسوی</h3>
+        <div class="role">بازاریابی دیجیتال و برندینگ</div>
+        <div class="tc-stars"><span class="stars">★★★★★</span><span class="score">۴.۸</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">مشاور برندینگ بیش از ۵۰ شرکت ایرانی. نویسنده دو کتاب تخصصی بازاریابی دیجیتال با ۱۴ سال تجربه.</p>
+        <div class="tc-tags"><span class="tc-tag">SEO</span><span class="tc-tag">Google Ads</span><span class="tc-tag">Analytics</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۴</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="health" data-name="فرزانه کریمی" onclick="openModal('فرزانه کریمی','پرستار ارشد و مدرس علوم پزشکی','فک','health','پرستاری و بهداشت','کارشناس ارشد پرستاری از دانشگاه علوم پزشکی تهران. ۱۶ سال سابقه کار بالینی در ICU و اورژانس. مدرس مراقبت از بیمار، تزریقات و اقدامات اورژانسی.','مراقبت بالینی,ICU,اورژانس,تزریقات','۱۶ سال','۲۹۰','۴.۹','۴','بهیاری|پرستاری|اورژانس')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-health">🏥 بهداشت</span>
+        <div class="tc-avatar">فک</div>
+        <h3>خانم فرزانه کریمی</h3>
+        <div class="role">پرستاری و علوم بالینی</div>
+        <div class="tc-stars"><span class="stars">★★★★★</span><span class="score">۴.۹</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">۱۶ سال سابقه کار بالینی در ICU و اورژانس بیمارستان‌های معتبر. مدرس مراقبت‌های پیشرفته پزشکی.</p>
+        <div class="tc-tags"><span class="tc-tag">ICU</span><span class="tc-tag">اورژانس</span><span class="tc-tag">تزریقات</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۶</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="eng" data-name="مهران صادقی" onclick="openModal('مهران صادقی','مهندس برق و طراح تابلوبرق','مص','eng','برق صنعتی و ساختمان','کارشناس ارشد مهندسی برق قدرت. ۱۱ سال سابقه در شرکت‌های پیمانکاری برق. متخصص طراحی تابلوبرق، سیستم‌های BMS و نقشه‌خوانی صنعتی.','تابلوبرق,BMS,AutoCAD Electrical,نقشه‌خوانی','۱۱ سال','۳۵۰','۴.۷','۴','برق ساختمان|برق صنعتی|تابلوبرق')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-eng">⚙️ مهندسی</span>
+        <div class="tc-avatar">مص</div>
+        <h3>مهندس مهران صادقی</h3>
+        <div class="role">برق صنعتی و تابلوبرق</div>
+        <div class="tc-stars"><span class="stars">★★★★☆</span><span class="score">۴.۷</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">۱۱ سال سابقه پیمانکاری برق. متخصص طراحی تابلوبرق و سیستم‌های BMS و نقشه‌خوانی صنعتی.</p>
+        <div class="tc-tags"><span class="tc-tag">تابلوبرق</span><span class="tc-tag">BMS</span><span class="tc-tag">AutoCAD</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۱</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="design" data-name="آرش نوری" onclick="openModal('آرش نوری','گرافیست و مدیر هنری','آن','design','گرافیک و تصویرسازی','کارشناس ارشد ارتباط تصویری. مدیر هنری سابق آژانس تبلیغاتی معتبر. ۱۳ سال سابقه در طراحی لوگو، هویت بصری و تصویرسازی دیجیتال.','Illustrator,Photoshop,InDesign,Branding','۱۳ سال','۴۰۰','۴.۸','۵','گرافیک دیجیتال|هویت بصری|تصویرسازی')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-design">🎨 طراحی</span>
+        <div class="tc-avatar">آن</div>
+        <h3>مهندس آرش نوری</h3>
+        <div class="role">گرافیک و هویت بصری</div>
+        <div class="tc-stars"><span class="stars">★★★★★</span><span class="score">۴.۸</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">مدیر هنری سابق آژانس تبلیغاتی برتر. ۱۳ سال سابقه در طراحی هویت بصری برندهای ملی.</p>
+        <div class="tc-tags"><span class="tc-tag">Illustrator</span><span class="tc-tag">Photoshop</span><span class="tc-tag">Branding</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۳</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="it" data-name="پریسا زاهدی" onclick="openModal('پریسا زاهدی','توسعه‌دهنده موبایل و فول‌استک','پز','it','توسعه اپلیکیشن موبایل','کارشناس ارشد مهندسی نرم‌افزار. ۹ سال سابقه در توسعه اپلیکیشن‌های موبایل iOS و Android. بیش از ۲۵ اپلیکیشن منتشرشده در بازارهای داخلی و بین‌المللی.','Flutter,React Native,Dart,Swift','۹ سال','۲۷۰','۴.۷','۳','موبایل iOS|موبایل Android|فول‌استک')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-it">💻 IT</span>
+        <div class="tc-avatar">پز</div>
+        <h3>مهندس پریسا زاهدی</h3>
+        <div class="role">توسعه اپلیکیشن موبایل</div>
+        <div class="tc-stars"><span class="stars">★★★★☆</span><span class="score">۴.۷</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">۲۵ اپلیکیشن موبایل منتشرشده در بازارهای داخلی و بین‌المللی. متخصص Flutter و React Native.</p>
+        <div class="tc-tags"><span class="tc-tag">Flutter</span><span class="tc-tag">Dart</span><span class="tc-tag">React Native</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۹</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="biz" data-name="حسین طالبی" onclick="openModal('حسین طالبی','حسابدار رسمی و مدرس مالی','حط','biz','حسابداری و مالی','حسابدار رسمی با ۱۷ سال سابقه. مشاور مالی شرکت‌های تولیدی و خدماتی. متخصص نرم‌افزارهای هلو، سپیدار و راهکاران. مدرس حسابداری شرکت‌ها و قوانین مالیاتی.','هلو,سپیدار,Excel,حسابداری مالیاتی','۱۷ سال','۳۸۰','۴.۶','۴','حسابداری|مالیات|گزارش‌دهی مالی')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-biz">📊 مدیریت</span>
+        <div class="tc-avatar">حط</div>
+        <h3>آقای حسین طالبی</h3>
+        <div class="role">حسابداری و امور مالی</div>
+        <div class="tc-stars"><span class="stars">★★★★☆</span><span class="score">۴.۶</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">حسابدار رسمی با ۱۷ سال سابقه. مشاور مالی شرکت‌های تولیدی. متخصص هلو، سپیدار و مالیات.</p>
+        <div class="tc-tags"><span class="tc-tag">هلو</span><span class="tc-tag">سپیدار</span><span class="tc-tag">مالیات</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۷</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="eng" data-name="وحید اسدی" onclick="openModal('وحید اسدی','جوشکار ارشد و بازرس جوش','وا','eng','جوشکاری پیشرفته','جوشکار ارشد با مدرک بین‌المللی AWS. ۲۰ سال سابقه در صنایع نفت و گاز و پتروشیمی. بازرس جوش سطح ۲. مدرس تکنیک‌های جوشکاری TIG، MIG و زیرپودری.','TIG,MIG,AWS,بازرسی جوش','۲۰ سال','۴۲۰','۴.۸','۳','جوشکاری پیشرفته|بازرسی جوش|نفت و گاز')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-eng">⚙️ مهندسی</span>
+        <div class="tc-avatar">وا</div>
+        <h3>آقای وحید اسدی</h3>
+        <div class="role">جوشکاری پیشرفته و بازرسی</div>
+        <div class="tc-stars"><span class="stars">★★★★★</span><span class="score">۴.۸</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">۲۰ سال سابقه در نفت و گاز. بازرس جوش بین‌المللی AWS. مدرس جوشکاری TIG، MIG و زیرپودری.</p>
+        <div class="tc-tags"><span class="tc-tag">TIG</span><span class="tc-tag">MIG</span><span class="tc-tag">AWS</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۲۰</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="design" data-name="منا عباسی" onclick="openModal('منا عباسی','معمار داخلی و طراح فضا','مع','design','معماری داخلی','کارشناس ارشد معماری داخلی. ۱۱ سال سابقه در طراحی ویلا، آپارتمان و فضاهای تجاری. مدرس AutoCAD، 3ds Max و V-Ray. برنده جوایز طراحی داخلی ملی.','AutoCAD,3ds Max,V-Ray,Revit','۱۱ سال','۳۱۰','۴.۷','۴','معماری داخلی|رندرینگ ۳D|طراحی تجاری')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-design">🎨 طراحی</span>
+        <div class="tc-avatar">مع</div>
+        <h3>مهندس منا عباسی</h3>
+        <div class="role">معماری داخلی و رندرینگ</div>
+        <div class="tc-stars"><span class="stars">★★★★☆</span><span class="score">۴.۷</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">برنده جوایز طراحی داخلی ملی. ۱۱ سال تجربه در طراحی ویلا، آپارتمان و فضاهای تجاری.</p>
+        <div class="tc-tags"><span class="tc-tag">AutoCAD</span><span class="tc-tag">3ds Max</span><span class="tc-tag">V-Ray</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۱</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card" data-cat="it" data-name="بهنام قاسمی" onclick="openModal('بهنام قاسمی','متخصص شبکه و زیرساخت','بق','it','شبکه و زیرساخت IT','کارشناس ارشد شبکه‌های کامپیوتری. دارنده مدرک CCNP و VMware VCP. ۱۴ سال سابقه در طراحی و پشتیبانی شبکه‌های سازمانی بزرگ.','Cisco,VMware,Windows Server,CCNP','۱۴ سال','۳۴۰','۴.۸','۴','شبکه|سرور|مجازی‌سازی')">
+      <div class="tc-top">
+        <span class="tc-field-tag tag-it">💻 IT</span>
+        <div class="tc-avatar">بق</div>
+        <h3>مهندس بهنام قاسمی</h3>
+        <div class="role">شبکه و زیرساخت سازمانی</div>
+        <div class="tc-stars"><span class="stars">★★★★★</span><span class="score">۴.۸</span></div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-bio">دارنده CCNP و VMware VCP. ۱۴ سال سابقه در طراحی شبکه‌های سازمانی و مجازی‌سازی.</p>
+        <div class="tc-tags"><span class="tc-tag">Cisco</span><span class="tc-tag">CCNP</span><span class="tc-tag">VMware</span></div>
+        <div class="tc-footer">
+          <div class="tc-exp"><strong>۱۴</strong> سال سابقه</div>
+          <button class="profile-btn">پروفایل</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- JOIN BANNER -->
+<div class="join-banner">
+  <div class="jb-text">
+    <h2>می‌خواهی یکی از اساتید ما باشی؟</h2>
+    <p>اگر متخصص حوزه‌ای هستی و علاقه به آموزش داری، فرصت همکاری با بهترین مدرسه مهارتی کشور را از دست نده. رزومه خود را ارسال کن.</p>
+  </div>
+  <a href="#" class="jb-btn">ارسال رزومه ←</a>
+</div>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>با بهترین اساتید یاد بگیر</h2>
+  <p>همین الان رشته مورد علاقه‌ات را انتخاب کن و از مشاوره رایگان بهره‌مند شو.</p>
+  <a href="#" class="btn-dark">مشاهده رشته‌ها</a>
+  <a href="#" class="btn-outline-dark">مشاوره رایگان</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h5>مدرسه عالی مهارتی ایران</h5>
+      <p style="font-size:13px;line-height:1.8;color:rgba(255,255,255,0.4)">پیشرو در آموزش مهارت‌های فنی و حرفه‌ای در ایران.</p>
+    </div>
+    <div class="footer-col">
+      <h5>دوره‌ها</h5>
+      <ul><li><a href="#">فناوری اطلاعات</a></li><li><a href="#">مهندسی صنعت</a></li><li><a href="#">طراحی و هنر</a></li><li><a href="#">کسب‌وکار</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>مدرسه</h5>
+      <ul><li><a href="#">درباره ما</a></li><li><a href="#">اساتید</a></li><li><a href="#">امکانات</a></li><li><a href="#">اخبار</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>تماس</h5>
+      <ul><li><a href="#">۰۲۱-۱۲۳۴۵۶۷۸</a></li><li><a href="#">info@academy.ir</a></li><li><a href="#">تهران، خیابان ولیعصر</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© ۱۴۰۴ مدرسه عالی مهارتی ایران — تمامی حقوق محفوظ است</span>
+    <span>طراحی شده توسط طاها نصراللهی و تارا افشین مقدم</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-top">
+      <div class="modal-avatar" id="mAvatar"></div>
+      <h2 id="mName"></h2>
+      <div class="role" id="mRole"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats" id="mStats"></div>
+      <div class="modal-section">
+        <h4>🎓 تخصص</h4>
+        <p id="mField"></p>
+      </div>
+      <div class="modal-section">
+        <h4>👤 بیوگرافی</h4>
+        <p id="mBio"></p>
+      </div>
+      <div class="modal-section">
+        <h4>🛠 مهارت‌ها</h4>
+        <div class="modal-tags" id="mTags"></div>
+      </div>
+      <div class="modal-section">
+        <h4>📚 دوره‌های تدریس</h4>
+        <div class="modal-courses" id="mCourses"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="mbtn-primary">ثبت‌نام در دوره</button>
+      <button class="mbtn-outline" onclick="closeModal()">بستن</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(name,role,initials,cat,field,bio,tags,exp,students,score,courses,courseList){
+  document.getElementById('mAvatar').textContent=initials;
+  document.getElementById('mName').textContent=name;
+  document.getElementById('mRole').textContent=role;
+  document.getElementById('mField').textContent=field;
+  document.getElementById('mBio').textContent=bio;
+  document.getElementById('mStats').innerHTML=`
+    <div class="mstat"><div class="n">${exp}</div><div class="l">سابقه</div></div>
+    <div class="mstat"><div class="n">${students}</div><div class="l">دانشجو</div></div>
+    <div class="mstat"><div class="n">${score}</div><div class="l">امتیاز</div></div>`;
+  document.getElementById('mTags').innerHTML=tags.split(',').map(t=>`<span class="modal-tag">${t.trim()}</span>`).join('');
+  document.getElementById('mCourses').innerHTML=courseList.split('|').map(c=>`<div class="modal-course">${c.trim()}</div>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+
+function filterCat(el,cat){
+  document.querySelectorAll('.fcat').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.teacher-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+  updateCount();
+}
+function doSearch(){
+  const q=document.getElementById('searchInput').value.trim();
+  document.querySelectorAll('.teacher-card').forEach(c=>{
+    c.style.display=(!q||c.dataset.name.includes(q)||c.innerText.includes(q))?'':'none';
+  });
+  updateCount();
+}
+function updateCount(){
+  const n=[...document.querySelectorAll('.teacher-card')].filter(c=>c.style.display!=='none').length;
+  document.getElementById('resCount').innerHTML=`<strong>${toPersian(n)}</strong> استاد`;
+}
+function toPersian(n){return n.toString().replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
+function setView(v,btn){
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const g=document.getElementById('teachersGrid');
+  v==='list'?g.classList.add('list-view'):g.classList.remove('list-view');
+}
+</script>
+</body>
+</html>

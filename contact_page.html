@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0B1F3A;--navy2:#162d50;--gold:#D4A017;--gold2:#F0C040;
+    --light:#F7F5F0;--white:#FFFFFF;--gray:#6B7280;--light-gray:#E8E6E0;
+    --success:#15803d;--success-bg:#f0fdf4;
+  }
+  body{font-family:'Vazirmatn',sans-serif;background:var(--light);color:var(--navy);direction:rtl}
+
+  /* NAV */
+  nav{background:var(--navy);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3)}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-icon{width:42px;height:42px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:var(--navy)}
+  .logo-text{color:white;font-size:15px;font-weight:700;line-height:1.3}
+  .logo-text span{color:var(--gold);font-size:11px;font-weight:400;display:block}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;transition:color 0.2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-btn{background:var(--gold);color:var(--navy);padding:10px 22px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:700}
+
+  /* PAGE HERO */
+  .page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1a3a6b 100%);padding:80px 5% 70px;text-align:center;position:relative;overflow:hidden}
+  .page-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23D4A017' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:24px}
+  .breadcrumb a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px}
+  .breadcrumb span{color:var(--gold);font-size:13px}
+  .breadcrumb i{color:rgba(255,255,255,0.3);font-size:12px}
+  .page-hero h1{color:white;font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:16px}
+  .page-hero h1 em{color:var(--gold);font-style:normal}
+  .page-hero p{color:rgba(255,255,255,0.65);font-size:16px;line-height:1.9;max-width:560px;margin:0 auto;font-weight:300}
+
+  /* QUICK INFO CARDS */
+  .quick-info{background:var(--navy);padding:60px 5% 60px}
+  .info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .info-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:28px 22px;text-align:center;transition:all 0.3s;cursor:default}
+  .info-card:hover{background:rgba(212,160,23,0.12);border-color:rgba(212,160,23,0.3);transform:translateY(-4px)}
+  .info-icon{width:52px;height:52px;background:rgba(212,160,23,0.15);border:1px solid rgba(212,160,23,0.3);border-radius:12px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .info-card h4{color:white;font-size:13px;font-weight:600;margin-bottom:8px}
+  .info-card p{color:rgba(255,255,255,0.5);font-size:12px;line-height:1.7}
+  .info-card a{color:var(--gold);text-decoration:none;font-size:13px;font-weight:500}
+
+  /* MAIN CONTACT */
+  .contact-main{padding:80px 5%;background:var(--light)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:start}
+
+  /* LEFT: extra info */
+  .contact-info-col h2{font-size:1.6rem;font-weight:800;color:var(--navy);margin-bottom:12px}
+  .divider-gold{width:48px;height:3px;background:var(--gold);border-radius:2px;margin:16px 0 24px}
+  .contact-info-col p{color:var(--gray);font-size:14px;line-height:1.9;margin-bottom:32px}
+
+  .hours-box{background:white;border-radius:12px;border:1px solid var(--light-gray);overflow:hidden;margin-bottom:24px}
+  .hours-header{background:var(--navy);padding:14px 20px;display:flex;align-items:center;gap:10px}
+  .hours-header span{color:white;font-size:13px;font-weight:600}
+  .hours-row{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--light-gray);font-size:13px}
+  .hours-row:last-child{border-bottom:none}
+  .hours-row .day{color:var(--gray)}
+  .hours-row .time{color:var(--navy);font-weight:600}
+  .hours-row .closed{color:#dc2626;font-weight:500}
+  .badge-open{background:#dcfce7;color:#15803d;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600}
+
+  .social-row{display:flex;gap:12px;margin-top:8px}
+  .social-btn{width:44px;height:44px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;transition:all 0.2s;border:1px solid rgba(255,255,255,0.1)}
+  .social-btn:hover{background:var(--gold);transform:translateY(-2px)}
+
+  /* RIGHT: form */
+  .contact-form-col{background:white;border-radius:16px;padding:40px;border:1px solid var(--light-gray);box-shadow:0 8px 40px rgba(11,31,58,0.06)}
+  .form-title{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+  .form-sub{color:var(--gray);font-size:13px;margin-bottom:28px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .form-group{margin-bottom:16px}
+  .form-group label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:7px}
+  .form-group label span{color:#dc2626}
+  .form-control{width:100%;padding:12px 16px;border:1.5px solid var(--light-gray);border-radius:8px;font-family:'Vazirmatn',sans-serif;font-size:14px;color:var(--navy);background:var(--light);transition:all 0.2s;outline:none;direction:rtl}
+  .form-control:focus{border-color:var(--gold);background:white;box-shadow:0 0 0 3px rgba(212,160,23,0.1)}
+  .form-control::placeholder{color:#b0aaa0}
+  textarea.form-control{resize:vertical;min-height:120px}
+  select.form-control{cursor:pointer}
+  .subject-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .stab{padding:8px 16px;border-radius:20px;border:1.5px solid var(--light-gray);font-size:12px;font-weight:500;color:var(--gray);cursor:pointer;transition:all 0.2s;background:var(--light);font-family:'Vazirmatn',sans-serif}
+  .stab:hover,.stab.active{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+  .submit-btn{width:100%;padding:15px;background:var(--navy);color:white;border:none;border-radius:10px;font-family:'Vazirmatn',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .submit-btn:hover{background:var(--navy2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(11,31,58,0.2)}
+  .submit-btn:active{transform:translateY(0)}
+
+  .success-msg{display:none;background:var(--success-bg);border:1.5px solid #86efac;border-radius:10px;padding:20px 24px;text-align:center;margin-top:16px}
+  .success-msg .icon{font-size:2rem;margin-bottom:8px}
+  .success-msg h4{color:var(--success);font-size:15px;font-weight:700;margin-bottom:4px}
+  .success-msg p{color:#166534;font-size:13px}
+
+  /* MAP PLACEHOLDER */
+  .map-section{padding:0 5% 80px;background:var(--light)}
+  .map-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--light-gray);position:relative;height:360px;background:linear-gradient(135deg,#e8e6e0,#d5d2c8);display:flex;align-items:center;justify-content:center}
+  .map-overlay{text-align:center}
+  .map-overlay .pin{font-size:3rem;margin-bottom:12px}
+  .map-overlay h3{color:var(--navy);font-size:16px;font-weight:700;margin-bottom:6px}
+  .map-overlay p{color:var(--gray);font-size:13px;margin-bottom:16px}
+  .map-btn{background:var(--navy);color:white;padding:11px 24px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;display:inline-block;transition:background 0.2s}
+  .map-btn:hover{background:var(--navy2)}
+  .map-grid-lines{position:absolute;inset:0;opacity:0.15}
+
+  /* BRANCHES */
+  .branches{padding:0 5% 80px;background:var(--light)}
+  .branch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .branch-card{background:white;border-radius:12px;padding:24px;border:1px solid var(--light-gray);transition:all 0.3s;position:relative;overflow:hidden}
+  .branch-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:0;background:var(--gold);transition:height 0.3s;border-radius:0 12px 12px 0}
+  .branch-card:hover{box-shadow:0 12px 32px rgba(11,31,58,0.09);transform:translateY(-3px)}
+  .branch-card:hover::before{height:100%}
+  .branch-tag{display:inline-block;background:rgba(212,160,23,0.12);color:var(--gold);font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+  .branch-card h4{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:10px}
+  .branch-info{display:flex;flex-direction:column;gap:7px}
+  .branch-info-row{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--gray)}
+  .branch-info-row .ic{font-size:14px;flex-shrink:0;margin-top:1px}
+
+  /* FAQ */
+  .faq-section{background:white;padding:80px 5%}
+  .section-header{text-align:center;margin-bottom:50px}
+  .section-tag{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2px;display:block;margin-bottom:12px}
+  .section-title{font-size:clamp(1.5rem,2.5vw,2rem);font-weight:900;color:var(--navy)}
+  .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .faq-item{background:var(--light);border-radius:10px;border:1px solid var(--light-gray);overflow:hidden}
+  .faq-q{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background 0.2s}
+  .faq-q:hover{background:#eeebe4}
+  .faq-q span{font-size:14px;font-weight:600;color:var(--navy)}
+  .faq-arrow{font-size:18px;color:var(--gold);transition:transform 0.3s;display:inline-block}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.3s}
+  .faq-a.open{max-height:200px;padding:0 22px 18px}
+  .faq-a p{color:var(--gray);font-size:13px;line-height:1.85}
+  .faq-arrow.open{transform:rotate(180deg)}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--gold) 0%,#C8920C 100%);padding:70px 5%;text-align:center}
+  .cta h2{color:var(--navy);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;margin-bottom:14px}
+  .cta p{color:rgba(11,31,58,0.7);font-size:15px;margin-bottom:32px;line-height:1.8}
+  .btn-dark{background:var(--navy);color:white;padding:15px 38px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;display:inline-block;margin:0 8px}
+  .btn-dark-outline{border:2px solid var(--navy);color:var(--navy);padding:13px 34px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;display:inline-block;margin:0 8px}
+
+  footer{background:#070f1e;padding:50px 5% 30px;color:rgba(255,255,255,0.5)}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .footer-col h5{color:white;font-size:13px;font-weight:600;margin-bottom:16px}
+  .footer-col ul{list-style:none}
+  .footer-col li{margin-bottom:10px}
+  .footer-col a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;transition:color 0.2s}
+  .footer-col a:hover{color:var(--gold)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;font-size:12px}
+
+  @media(max-width:900px){
+    .info-grid{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .branch-grid{grid-template-columns:1fr 1fr}
+    .form-row{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+  @media(max-width:600px){
+    .branch-grid{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">م</div>
+    <div class="logo-text">مدرسه عالی مهارتی ایران<span>Iranian Skill Academy</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="school_homepage.html">خانه</a></li>
+    <li><a href="courses_page.html" class="active">رشته‌ها</a></li>
+    <li><a href="teachers_page.html">اساتید</a></li>
+    <li><a href="news_page.html">اخبار</a></li>
+    <li><a href="about_page.html">درباره ما</a></li>
+    <li><a href="contact_page.html">تماس</a></li>
+  </ul>
+  <a href="register_page.html" class="nav-btn">ثبت‌نام</a>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="breadcrumb">
+    <a href="#">خانه</a>
+    <i>›</i>
+    <span>تماس با ما</span>
+  </div>
+  <h1>چطور می‌توانیم <em>کمکتان</em> کنیم؟</h1>
+  <p>تیم ما آماده پاسخگویی به سؤالات شماست. از مشاوره رایگان تحصیلی تا پشتیبانی فنی — در کنار شما هستیم.</p>
+</section>
+
+<!-- QUICK INFO -->
+<div class="quick-info">
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-icon">📞</div>
+      <h4>تلفن تماس</h4>
+      <p><a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a></p>
+      <p style="margin-top:4px"><a href="tel:02187654321">۰۲۱-۸۷۶۵۴۳۲۱</a></p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">✉️</div>
+      <h4>پست الکترونیک</h4>
+      <p><a href="mailto:info@academy.ir">info@academy.ir</a></p>
+      <p style="margin-top:4px"><a href="mailto:support@academy.ir">support@academy.ir</a></p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <h4>آدرس مرکزی</h4>
+      <p style="color:rgba(255,255,255,0.5);font-size:12px;line-height:1.7">تهران، خیابان ولیعصر، بالاتر از میدان ونک، پلاک ۱۲۴</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🕐</div>
+      <h4>ساعت پاسخگویی</h4>
+      <p style="color:rgba(255,255,255,0.5);font-size:12px;line-height:1.7">شنبه تا چهارشنبه<br>۸:۰۰ صبح — ۵:۰۰ عصر</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTACT SECTION -->
+<div class="contact-main">
+  <div class="contact-grid">
+
+    <!-- LEFT COL -->
+    <div class="contact-info-col">
+      <h2>اطلاعات تماس</h2>
+      <div class="divider-gold"></div>
+      <p>برای مشاوره رایگان، اطلاعات پذیرش، یا هرگونه سؤال با ما در تماس باشید. تیم ما در اسرع وقت پاسخ می‌دهد.</p>
+
+      <div class="hours-box">
+        <div class="hours-header">
+          <span>🗓 ساعات کاری هفتگی</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">شنبه — چهارشنبه</span>
+          <span class="time">۸:۰۰ — ۱۷:۰۰ <span class="badge-open">باز</span></span>
+        </div>
+        <div class="hours-row">
+          <span class="day">پنجشنبه</span>
+          <span class="time">۸:۰۰ — ۱۳:۰۰</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">جمعه</span>
+          <span class="closed">تعطیل</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">تعطیلات رسمی</span>
+          <span class="closed">تعطیل</span>
+        </div>
+      </div>
+
+      <p style="font-size:13px;color:var(--gray);margin-bottom:14px;font-weight:600">ما را در شبکه‌های اجتماعی دنبال کنید</p>
+      <div class="social-row">
+        <a href="#" class="social-btn" title="اینستاگرام">📸</a>
+        <a href="#" class="social-btn" title="تلگرام">✈️</a>
+        <a href="#" class="social-btn" title="واتساپ">💬</a>
+        <a href="#" class="social-btn" title="لینکدین">💼</a>
+        <a href="#" class="social-btn" title="آپارات">🎬</a>
+      </div>
+    </div>
+
+    <!-- RIGHT COL: FORM -->
+    <div class="contact-form-col">
+      <p class="form-title">ارسال پیام</p>
+      <p class="form-sub">فرم زیر را تکمیل کنید. معمولاً ظرف ۲۴ ساعت پاسخ می‌دهیم.</p>
+
+      <p style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:10px">موضوع پیام را انتخاب کنید:</p>
+      <div class="subject-tabs">
+        <button class="stab active" onclick="selectTab(this)">مشاوره تحصیلی</button>
+        <button class="stab" onclick="selectTab(this)">ثبت‌نام</button>
+        <button class="stab" onclick="selectTab(this)">شهریه و تسهیلات</button>
+        <button class="stab" onclick="selectTab(this)">پشتیبانی فنی</button>
+        <button class="stab" onclick="selectTab(this)">سایر موضوعات</button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label>نام <span>*</span></label>
+          <input type="text" class="form-control" placeholder="نام شما">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>نام خانوادگی <span>*</span></label>
+          <input type="text" class="form-control" placeholder="نام خانوادگی">
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:16px">
+        <div class="form-group" style="margin-bottom:0">
+          <label>شماره تماس <span>*</span></label>
+          <input type="tel" class="form-control" placeholder="۰۹۱۲-۳۴۵-۶۷۸۹" dir="ltr" style="text-align:right">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>ایمیل</label>
+          <input type="email" class="form-control" placeholder="example@email.com" dir="ltr" style="text-align:right">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:16px">
+        <label>رشته مورد نظر</label>
+        <select class="form-control">
+          <option value="" disabled selected>انتخاب کنید...</option>
+          <option>فناوری اطلاعات و نرم‌افزار</option>
+          <option>مهندسی و صنعت</option>
+          <option>طراحی و هنرهای کاربردی</option>
+          <option>مدیریت و کسب‌وکار</option>
+          <option>بهداشت و پرستاری</option>
+          <option>کشاورزی و محیط‌زیست</option>
+          <option>هنوز مطمئن نیستم</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>متن پیام <span>*</span></label>
+        <textarea class="form-control" placeholder="سؤال یا پیام خود را اینجا بنویسید..."></textarea>
+      </div>
+
+      <div class="form-group" style="display:flex;align-items:center;gap:10px;background:var(--light);padding:12px 16px;border-radius:8px;border:1px solid var(--light-gray)">
+        <input type="checkbox" id="consent" style="width:16px;height:16px;accent-color:var(--navy);cursor:pointer;flex-shrink:0">
+        <label for="consent" style="font-size:12px;color:var(--gray);cursor:pointer;margin-bottom:0;font-weight:400">با <a href="#" style="color:var(--gold)">قوانین و مقررات</a> و <a href="#" style="color:var(--gold)">سیاست حفظ حریم خصوصی</a> موافقم.</label>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">
+        <span id="btn-text">ارسال پیام</span>
+        <span id="btn-icon">←</span>
+      </button>
+
+      <div class="success-msg" id="success">
+        <div class="icon">✅</div>
+        <h4>پیام شما با موفقیت ارسال شد!</h4>
+        <p>تیم ما در اسرع وقت، حداکثر ظرف ۲۴ ساعت کاری، با شما تماس خواهد گرفت.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="map-wrap">
+    <svg class="map-grid-lines" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0B1F3A" stroke-width="0.5"/></pattern></defs>
+      <rect width="800" height="360" fill="url(#grid)"/>
+      <circle cx="400" cy="180" r="60" fill="none" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <circle cx="400" cy="180" r="100" fill="none" stroke="#D4A017" stroke-width="0.8" stroke-dasharray="4 8" opacity="0.5"/>
+      <line x1="350" y1="180" x2="400" y2="130" stroke="#D4A017" stroke-width="1.5"/>
+      <line x1="400" y1="130" x2="450" y2="180" stroke="#D4A017" stroke-width="1.5"/>
+      <line x1="350" y1="180" x2="450" y2="180" stroke="#D4A017" stroke-width="1.5"/>
+    </svg>
+    <div class="map-overlay">
+      <div class="pin">📍</div>
+      <h3>مدرسه عالی مهارتی ایران — شعبه مرکزی</h3>
+      <p>تهران، خیابان ولیعصر، بالاتر از میدان ونک، پلاک ۱۲۴</p>
+      <a href="#" class="map-btn">مشاهده در نقشه ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- BRANCHES -->
+<div class="branches">
+  <div class="section-header">
+    <span class="section-tag">شعبات سراسری</span>
+    <h2 class="section-title">شعبه‌های ما در کشور</h2>
+  </div>
+  <div class="branch-grid">
+    <div class="branch-card">
+      <span class="branch-tag">شعبه مرکزی</span>
+      <h4>تهران — ونک</h4>
+      <div class="branch-info">
+        <div class="branch-info-row"><span class="ic">📍</span><span>تهران، خیابان ولیعصر، بالاتر از میدان ونک، پلاک ۱۲۴</span></div>
+        <div class="branch-info-row"><span class="ic">📞</span><span>۰۲۱-۱۲۳۴۵۶۷۸</span></div>
+        <div class="branch-info-row"><span class="ic">✉️</span><span>tehran@academy.ir</span></div>
+      </div>
+    </div>
+    <div class="branch-card">
+      <span class="branch-tag">شعبه اصفهان</span>
+      <h4>اصفهان — چهارباغ</h4>
+      <div class="branch-info">
+        <div class="branch-info-row"><span class="ic">📍</span><span>اصفهان، خیابان چهارباغ عباسی، ساختمان آموزش، طبقه سوم</span></div>
+        <div class="branch-info-row"><span class="ic">📞</span><span>۰۳۱-۹۸۷۶۵۴۳۲</span></div>
+        <div class="branch-info-row"><span class="ic">✉️</span><span>isfahan@academy.ir</span></div>
+      </div>
+    </div>
+    <div class="branch-card">
+      <span class="branch-tag">شعبه مشهد</span>
+      <h4>مشهد — احمدآباد</h4>
+      <div class="branch-info">
+        <div class="branch-info-row"><span class="ic">📍</span><span>مشهد، بلوار احمدآباد، نبش کوچه هدف، پلاک ۸</span></div>
+        <div class="branch-info-row"><span class="ic">📞</span><span>۰۵۱-۱۱۲۲۳۳۴۴</span></div>
+        <div class="branch-info-row"><span class="ic">✉️</span><span>mashhad@academy.ir</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-header">
+    <span class="section-tag">سؤالات متداول</span>
+    <h2 class="section-title">پاسخ به سؤالات رایج</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>چطور می‌توانم برای مشاوره تحصیلی رایگان ثبت‌نام کنم؟</span>
+        <span class="faq-arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>کافی است فرم تماس بالا را تکمیل کنید یا با شماره ۰۲۱-۱۲۳۴۵۶۷۸ تماس بگیرید. مشاوران ما در اسرع وقت با شما تماس می‌گیرند و بهترین رشته را با توجه به علاقه و توانایی شما پیشنهاد می‌دهند.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>آیا امکان پرداخت اقساطی شهریه وجود دارد؟</span>
+        <span class="faq-arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>بله. ما طرح‌های متنوع اقساطی داریم. همچنین وام تحصیلی از طریق بانک صنعت و معدن و بورسیه‌های محدود برای دانشجویان مستعد در نظر گرفته شده است. برای اطلاعات بیشتر با واحد مالی تماس بگیرید.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>ترم‌های تحصیلی از چه تاریخی شروع می‌شوند؟</span>
+        <span class="faq-arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>هر سال دو ترم اصلی داریم: مهر (شروع اول مهر) و بهمن (شروع اول بهمن). برخی دوره‌های کوتاه‌مدت نیز در تابستان برگزار می‌شوند. پذیرش دو ماه قبل از شروع هر ترم آغاز می‌گردد.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>آیا دوره‌های آنلاین هم ارائه می‌شود؟</span>
+        <span class="faq-arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>بله. اکثر دروس نظری به صورت آنلاین در پلتفرم اختصاصی ما قابل دسترسی هستند. دروس عملی و کارگاهی نیاز به حضور دارند. دوره‌های کاملاً آنلاین نیز برای برخی رشته‌ها در دسترس است.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>مدرک صادره از این مدرسه چه اعتباری دارد؟</span>
+        <span class="faq-arrow">▾</span>
+      </div>
+      <div class="faq-a"><p>مدارک ما مورد تأیید وزارت علوم، تحقیقات و فناوری و سازمان آموزش فنی‌وحرفه‌ای کشور هستند. بسیاری از شرکت‌های طرف قرارداد ما، فارغ‌التحصیلانمان را با اولویت استخدام می‌کنند.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>هنوز سؤال داری؟</h2>
+  <p>مشاوران ما آماده‌اند تا بهترین مسیر تحصیلی را برای تو مشخص کنند.</p>
+  <a href="tel:02112345678" class="btn-dark">📞 تماس مستقیم</a>
+  <a href="#" class="btn-dark-outline">مشاهده رشته‌ها</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h5>مدرسه عالی مهارتی ایران</h5>
+      <p style="font-size:13px;line-height:1.8;color:rgba(255,255,255,0.4)">پیشرو در آموزش مهارت‌های فنی و حرفه‌ای در ایران.</p>
+    </div>
+    <div class="footer-col">
+      <h5>دوره‌ها</h5>
+      <ul>
+        <li><a href="#">فناوری اطلاعات</a></li>
+        <li><a href="#">مهندسی صنعت</a></li>
+        <li><a href="#">طراحی و هنر</a></li>
+        <li><a href="#">کسب‌وکار</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>مدرسه</h5>
+      <ul>
+        <li><a href="#">درباره ما</a></li>
+        <li><a href="#">اساتید</a></li>
+        <li><a href="#">امکانات</a></li>
+        <li><a href="#">اخبار</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>تماس</h5>
+      <ul>
+        <li><a href="#">۰۲۱-۱۲۳۴۵۶۷۸</a></li>
+        <li><a href="#">info@academy.ir</a></li>
+        <li><a href="#">تهران، خیابان ولیعصر</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© ۱۴۰۴ مدرسه عالی مهارتی ایران — تمامی حقوق محفوظ است</span>
+    <span>طراحی شده توسط طاها نصراللهی و تارا افشین مقدم</span>
+  </div>
+</footer>
+
+<script>
+  function selectTab(el){
+    document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function toggleFaq(el){
+    const ans=el.nextElementSibling;
+    const arrow=el.querySelector('.faq-arrow');
+    const open=ans.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+    document.querySelectorAll('.faq-arrow').forEach(a=>a.classList.remove('open'));
+    if(!open){ans.classList.add('open');arrow.classList.add('open');}
+  }
+  function submitForm(){
+    const btn=document.querySelector('.submit-btn');
+    const txt=document.getElementById('btn-text');
+    const ic=document.getElementById('btn-icon');
+    txt.textContent='در حال ارسال...';
+    ic.textContent='⏳';
+    btn.disabled=true;
+    btn.style.opacity='0.7';
+    setTimeout(()=>{
+      document.getElementById('success').style.display='block';
+      txt.textContent='ارسال شد ✓';
+      ic.textContent='';
+      btn.style.background='#15803d';
+    },1800);
+  }
+</script>
+</body>
+</html>
